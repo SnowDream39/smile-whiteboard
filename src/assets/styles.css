@@ -1,0 +1,118 @@
+@import 'light.css';
+@import 'dark.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-color: var(--md-sys-color-background);
+
+  color: var(--md-sys-color-on-background);
+}
+
+div#app {
+  width: 100%;
+  min-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  text-align: center;
+}
+
+.shadow-box {
+  background-color: var(--md-sys-color-surface-container);
+  border-radius: 12px; /* 圆角边框 */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* 轻微阴影，增加层次感 */
+}
+a {
+  color: #7e7e7e;
+}
+el-link {
+  text-decoration: none;
+}
+.boardpagination {
+  display: flex;
+  justify-content: center;
+  padding: 15px 10px;
+}
+
+.pagination {
+  max-width: 100%;
+  font-size: 14px;
+}
+
+.el-dialog {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  box-sizing: border-box !important;
+  width: min(90%, 500px) !important;
+  /* position: absolute;
+  top: center;
+  left: center;
+  transform: translate(-50%, -50%); */
+  border-radius: 12px !important;
+}
+
+.el-drawer__body {
+  padding: 0 !important;
+  scrollbar-width: none;
+}
+
+.el-menu--vertical {
+  background-color: var(--md-sys-color-surface); /* 奇数行 */
+  & > :nth-child(odd) {
+    background-color: var(--md-sys-color-surface); /* 奇数行 */
+  }
+
+  & > :nth-child(even) {
+    background-color: var(--md-sys-color-surface-container); /* 偶数行 */
+  }
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+}
+
+@media (max-width: 630px) {
+  .boardpagination {
+    padding: 10px 5px;
+  }
+
+  .pagination {
+    font-size: 12px;
+    :deep(.el-pagination__jump) {
+      margin-left: 0;
+    }
+    :deep(.el-pagination button) {
+      min-width: 24px;
+    }
+    :deep(.el-pager li) {
+      min-width: 24px;
+    }
+  }
+}
+
+/*  Element Plus 变量 */
+
+:root {
+  --el-menu-bg-color: var(--md-sys-color-surface-container);
+}
+
+:root.dark {
+  --el-color-primary: var(--md-sys-color-primary);
+  --el-color-primary-light-3: color-mix(in srgb, var(--md-sys-color-primary) 70%, white);
+  --el-text-color-primary: var(--md-sys-color-on-surface);
+  --el-text-color-regular: var(--md-sys-color-on-surface);
+  --el-menu-bg-color: var(--md-sys-color-surface-container); /* 主背景色 */
+  --el-menu-hover-bg-color: var(--md-sys-color-surface-container-highest);
+  --el-menu-text-color: var(--md-sys-color-on-surface);
+  --el-menu-active-color: var(--md-sys-color-primary);
+}
